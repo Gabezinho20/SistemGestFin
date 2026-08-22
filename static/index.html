@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SistemGestFin - Gestão Financeira Pessoal</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body class="theme-dark"> <!-- Default Theme is Dark -->
+
+    <!-- Floating Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- AUTHENTICATION CONTAINER -->
+    <div id="auth-container" class="auth-container">
+        <!-- LOGIN CARD -->
+        <div id="login-card" class="auth-card glass-panel fade-in">
+            <div class="auth-header">
+                <div class="logo-icon">
+                    <i data-lucide="wallet"></i>
+                </div>
+                <h2>SistemGestFin</h2>
+                <p>Gerencie suas finanças de forma simples e elegante</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-username">Usuário</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user" class="input-icon"></i>
+                        <input type="text" id="login-username" placeholder="Seu usuário" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="login-password">Senha</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="lock" class="input-icon"></i>
+                        <input type="password" id="login-password" placeholder="Sua senha" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" id="login-password-toggle">
+                            <i data-lucide="eye" class="toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-actions">
+                    <button type="button" class="btn-link" id="go-to-forgot">Esqueci minha senha</button>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Entrar</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Não tem uma conta? <button type="button" class="btn-link-strong" id="go-to-register">Cadastre-se</button></p>
+            </div>
+        </div>
+
+        <!-- REGISTER CARD -->
+        <div id="register-card" class="auth-card glass-panel hidden">
+            <div class="auth-header">
+                <div class="logo-icon">
+                    <i data-lucide="user-plus"></i>
+                </div>
+                <h2>Criar Conta</h2>
+                <p>Junte-se a nós e domine seu fluxo de caixa</p>
+            </div>
+            
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="register-username">Nome de Usuário</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user" class="input-icon"></i>
+                        <input type="text" id="register-username" placeholder="Escolha um usuário" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="register-password">Senha</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="lock" class="input-icon"></i>
+                        <input type="password" id="register-password" placeholder="Crie uma senha forte" required autocomplete="new-password">
+                        <button type="button" class="password-toggle" id="register-password-toggle">
+                            <i data-lucide="eye" class="toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="register-recovery">Pergunta de Segurança</label>
+                    <span class="input-help">Qual o nome do seu primeiro animal de estimação? (Usado para recuperar a senha)</span>
+                    <div class="input-wrapper">
+                        <i data-lucide="help-circle" class="input-icon"></i>
+                        <input type="text" id="register-recovery" placeholder="Resposta de segurança" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Cadastrar</span>
+                    <i data-lucide="check"></i>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Já possui conta? <button type="button" class="btn-link-strong" id="go-to-login">Fazer Login</button></p>
+            </div>
+        </div>
+
+        <!-- FORGOT PASSWORD CARD -->
+        <div id="forgot-card" class="auth-card glass-panel hidden">
+            <div class="auth-header">
+                <div class="logo-icon">
+                    <i data-lucide="key-round"></i>
+                </div>
+                <h2>Recuperar Senha</h2>
+                <p>Responda à pergunta de segurança para criar uma nova senha</p>
+            </div>
+            
+            <form id="forgot-form">
+                <div class="input-group">
+                    <label for="forgot-username">Usuário</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user" class="input-icon"></i>
+                        <input type="text" id="forgot-username" placeholder="Seu usuário" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="forgot-recovery">Resposta de Segurança</label>
+                    <span class="input-help">Qual o nome do seu primeiro animal de estimação?</span>
+                    <div class="input-wrapper">
+                        <i data-lucide="help-circle" class="input-icon"></i>
+                        <input type="text" id="forgot-recovery" placeholder="Sua resposta" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="forgot-new-password">Nova Senha</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="lock" class="input-icon"></i>
+                        <input type="password" id="forgot-new-password" placeholder="Digite a nova senha" required autocomplete="new-password">
+                        <button type="button" class="password-toggle" id="forgot-password-toggle">
+                            <i data-lucide="eye" class="toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Salvar Nova Senha</span>
+                    <i data-lucide="save"></i>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <button type="button" class="btn-link-strong" id="forgot-back-to-login">Voltar para o Login</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MAIN SYSTEM INTERFACE (APP VIEW) -->
+    <div id="app-container" class="app-container hidden">
+        
+        <!-- MOBILE TOPBAR (Visible only on mobile <= 768px) -->
+        <header class="mobile-topbar glass-panel">
+            <div class="mobile-brand">
+                <i data-lucide="wallet" class="mobile-brand-logo"></i>
+                <span>SistemGestFin</span>
+            </div>
+            <div class="mobile-top-actions">
+                <div class="mobile-theme-options">
+                    <button class="theme-btn theme-light-btn" data-theme="light" title="Modo Claro">
+                        <i data-lucide="sun"></i>
+                    </button>
+                    <button class="theme-btn theme-dark-btn active" data-theme="dark" title="Modo Escuro">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <button class="theme-btn theme-pink-btn" data-theme="pink" title="Modo Rosa">
+                        <i data-lucide="heart"></i>
+                    </button>
+                </div>
+                <div class="mobile-user-badge">
+                    <div class="mobile-user-avatar">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <span id="mobile-user-display-name">Admin</span>
+                </div>
+                <button id="mobile-logout-btn" class="mobile-logout-btn" title="Sair da Conta">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- SIDEBAR (Desktop) -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <i data-lucide="wallet" class="brand-logo"></i>
+                <h1>SistemGestFin</h1>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="lancamentos">
+                    <i data-lucide="list-collapse"></i>
+                    <span>Lançamentos</span>
+                </button>
+                <button class="nav-item" data-tab="emprestimos">
+                    <i data-lucide="hand-coins"></i>
+                    <span>Empréstimos</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <!-- Theme Swapper -->
+                <div class="theme-selector-container">
+                    <span class="theme-label">Tema</span>
+                    <div class="theme-options">
+                        <button class="theme-btn theme-light-btn" data-theme="light" title="Modo Claro">
+                            <i data-lucide="sun"></i>
+                        </button>
+                        <button class="theme-btn theme-dark-btn active" data-theme="dark" title="Modo Escuro">
+                            <i data-lucide="moon"></i>
+                        </button>
+                        <button class="theme-btn theme-pink-btn" data-theme="pink" title="Modo Rosa">
+                            <i data-lucide="heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Profile & Logout -->
+                <div class="user-profile">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i data-lucide="user"></i>
+                        </div>
+                        <span id="user-display-name">Usuário</span>
+                    </div>
+                    <button id="logout-btn" class="logout-btn" title="Sair da Conta">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="content-header glass-panel">
+                <div class="header-title">
+                    <h2 id="current-tab-title">Visão Geral</h2>
+                    <p id="current-tab-subtitle">Resumo e análise das suas finanças</p>
+                </div>
+                
+                <!-- Period Filtering via Calendar Icon Picker -->
+                <div class="dashboard-period-selector">
+                    <div class="period-display-card glass-panel" id="dashboard-period-display">
+                        <i data-lucide="calendar" class="period-icon"></i>
+                        <span id="lbl-dashboard-period">18/07/2026 a 24/07/2026</span>
+                    </div>
+                    <button class="btn-icon-round" id="btn-toggle-period-picker" title="Escolher Período">
+                        <i data-lucide="calendar-days"></i>
+                    </button>
+                    
+                    <!-- Date range selector popup card -->
+                    <div class="period-picker-popover glass-panel hidden" id="dashboard-period-picker">
+                        <h4>Filtrar Período</h4>
+                        <p class="picker-help">Selecione uma faixa entre 1 dia e 1 ano (365 dias)</p>
+                        <div class="picker-row">
+                            <div class="input-group">
+                                <label for="dash-start-date">Data Inicial</label>
+                                <input type="date" id="dash-start-date">
+                            </div>
+                            <div class="input-group">
+                                <label for="dash-end-date">Data Final</label>
+                                <input type="date" id="dash-end-date">
+                            </div>
+                        </div>
+                        <div class="picker-actions">
+                            <button type="button" class="btn-secondary-sm" id="btn-cancel-dash-filter">Cancelar</button>
+                            <button type="button" class="btn-accent-sm" id="btn-apply-dash-filter">Aplicar</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TABS WRAPPER -->
+            <div class="tab-content-wrapper">
+                
+                <!-- DASHBOARD TAB -->
+                <div id="dashboard-tab" class="tab-pane active fade-in">
+                    <!-- KPI Cards Grid -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card balance glass-panel">
+                            <div class="kpi-header">
+                                <span>Saldo Geral Disponível</span>
+                                <div class="kpi-icon balance-icon">
+                                    <i data-lucide="dollar-sign"></i>
+                                </div>
+                            </div>
+                            <h3 id="kpi-balance">R$ 0,00</h3>
+                            <p class="kpi-trend neutral">Saldo atual em conta</p>
+                        </div>
+
+                        <div class="kpi-card income glass-panel">
+                            <div class="kpi-header">
+                                <span>Receitas do Período</span>
+                                <div class="kpi-icon income-icon">
+                                    <i data-lucide="trending-up"></i>
+                                </div>
+                            </div>
+                            <h3 id="kpi-income">R$ 0,00</h3>
+                            <p class="kpi-trend positive" id="income-period-label">No período selecionado</p>
+                        </div>
+
+                        <div class="kpi-card expense glass-panel">
+                            <div class="kpi-header">
+                                <span>Despesas do Período</span>
+                                <div class="kpi-icon expense-icon">
+                                    <i data-lucide="trending-down"></i>
+                                </div>
+                            </div>
+                            <h3 id="kpi-expense">R$ 0,00</h3>
+                            <p class="kpi-trend negative" id="expense-period-label">No período selecionado</p>
+                        </div>
+
+                        <div class="kpi-card loan-count glass-panel">
+                            <div class="kpi-header">
+                                <span>Dívidas Ativas</span>
+                                <div class="kpi-icon warning-icon">
+                                    <i data-lucide="alert-triangle"></i>
+                                </div>
+                            </div>
+                            <h3 id="kpi-active-loans-count">0</h3>
+                            <p class="kpi-trend warning-trend" id="loans-count-label">A pagar</p>
+                        </div>
+
+                        <div class="kpi-card loan-total glass-panel">
+                            <div class="kpi-header">
+                                <span>Valor Total de Dívidas</span>
+                                <div class="kpi-icon warning-icon">
+                                    <i data-lucide="hand-coins"></i>
+                                </div>
+                            </div>
+                            <h3 id="kpi-active-loans-total">R$ 0,00</h3>
+                            <p class="kpi-trend warning-trend" id="loans-total-label">Soma total ativa</p>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <!-- Main historical expenses comparison (Bar Chart) -->
+                        <div class="chart-card glass-panel double-width">
+                            <div class="chart-header">
+                                <h4>Comparativo Mensal (Últimos 6 meses)</h4>
+                                <span class="chart-subtitle">Receitas vs Despesas projetadas</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-monthly-comparison"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Category distribution doughnut chart -->
+                        <div class="chart-card glass-panel">
+                            <div class="chart-header">
+                                <h4>Escoamento por Categoria</h4>
+                                <span class="chart-subtitle">Onde você mais gasta</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-category-leakage"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Weekly expenses tracker line/bar chart -->
+                        <div class="chart-card glass-panel double-width">
+                            <div class="chart-header">
+                                <h4>Fluxo de Gastos Semanal</h4>
+                                <span class="chart-subtitle">Gasto acumulado distribuído no período</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-weekly-expenses"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LANÇAMENTOS TAB (SPREADSHEET & FILTERS) -->
+                <div id="lancamentos-tab" class="tab-pane hidden fade-in">
+                    
+                    <!-- Filters Section -->
+                    <div class="filters-card glass-panel">
+                        <div class="filters-card-header">
+                            <div>
+                                <h4>Planilha e Consulta de Lançamentos</h4>
+                                <p>Filtre e refine suas transações para análise</p>
+                            </div>
+                            <div class="filters-header-actions">
+                                <button type="button" class="btn-income-action" id="btn-open-add-income">
+                                    <i data-lucide="plus-circle"></i>
+                                    <span>Lançar Receita</span>
+                                </button>
+                                <button type="button" class="btn-expense-action" id="btn-open-add-expense">
+                                    <i data-lucide="minus-circle"></i>
+                                    <span>Cadastrar Despesa</span>
+                                </button>
+                                <button type="button" class="btn-toggle-filters-mobile" id="btn-toggle-filters-mobile">
+                                    <i data-lucide="sliders-horizontal"></i>
+                                    <span id="lbl-toggle-filters">Filtros</span>
+                                    <i data-lucide="chevron-down" id="icon-filter-chevron"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="filters-grid-inputs mobile-collapsed">
+                            <div class="input-group">
+                                <label for="filter-expense-desc">Buscar por Nome</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="search" class="input-icon"></i>
+                                    <input type="text" id="filter-expense-desc" placeholder="Nome da despesa/receita...">
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="filter-expense-start-date">De (Data)</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="calendar" class="input-icon"></i>
+                                    <input type="date" id="filter-expense-start-date">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="filter-expense-end-date">Até (Data)</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="calendar" class="input-icon"></i>
+                                    <input type="date" id="filter-expense-end-date">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="filter-expense-category">Categoria (Tipo)</label>
+                                <div class="select-wrapper">
+                                    <i data-lucide="shapes" class="select-icon"></i>
+                                    <select id="filter-expense-category">
+                                        <option value="all">Todas</option>
+                                        <option value="Lazer">Lazer</option>
+                                        <option value="Conta">Contas / Despesas Fixas</option>
+                                        <option value="Comida">Alimentação / Comida</option>
+                                        <option value="Roupas">Roupas / Calçados</option>
+                                        <option value="Saúde">Saúde / Bem-estar</option>
+                                        <option value="Transporte">Transporte / Carro</option>
+                                        <option value="Educação">Educação / Cursos</option>
+                                        <option value="Outros">Outros</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="filter-expense-payment">Forma de Pagamento</label>
+                                <div class="select-wrapper">
+                                    <i data-lucide="credit-card" class="select-icon"></i>
+                                    <select id="filter-expense-payment">
+                                        <option value="all">Todas</option>
+                                        <option value="Pix">Pix</option>
+                                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                        <option value="Cartão de Débito">Cartão de Débito</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="filter-expense-min-amount">Valor Mínimo (R$)</label>
+                                <div class="input-wrapper">
+                                    <span class="currency-prefix">R$</span>
+                                    <input type="number" id="filter-expense-min-amount" placeholder="0,00" step="0.01">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="filter-expense-max-amount">Valor Máximo (R$)</label>
+                                <div class="input-wrapper">
+                                    <span class="currency-prefix">R$</span>
+                                    <input type="number" id="filter-expense-max-amount" placeholder="0,00" step="0.01">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spreadsheet Expenses Table Card -->
+                    <div class="table-card glass-panel">
+                        <div class="table-card-header">
+                            <h4 class="table-title color-expense"><i data-lucide="trending-down"></i> Planilha de Lançamento de Despesa</h4>
+                        </div>
+                        <div class="table-container">
+                            <table id="spreadsheet-table">
+                                <thead>
+                                    <tr>
+                                        <th>Despesa</th>
+                                        <th>Data da Despesa</th>
+                                        <th>Tipo (Categoria)</th>
+                                        <th>Valor</th>
+                                        <th>Método de Pagamento</th>
+                                        <th class="text-right">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="spreadsheet-table-body">
+                                    <!-- Dynamic rows rendering -->
+                                    <tr>
+                                        <td colspan="6" class="empty-state">Nenhum lançamento encontrado para os filtros ativos.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-show-more-container">
+                            <button type="button" class="btn-show-more" id="btn-show-more-expenses">
+                                <span>Mostrar mais despesas</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Spreadsheet Income Table Card -->
+                    <div class="table-card glass-panel margin-top-md">
+                        <div class="table-card-header">
+                            <h4 class="table-title color-income"><i data-lucide="trending-up"></i> Planilha de Lançamento de Receita</h4>
+                        </div>
+                        <div class="table-container">
+                            <table id="income-table">
+                                <thead>
+                                    <tr>
+                                        <th>Receita</th>
+                                        <th>Data da Receita</th>
+                                        <th>Tipo (Categoria)</th>
+                                        <th>Valor</th>
+                                        <th>Método de Pagamento</th>
+                                        <th class="text-right">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="income-table-body">
+                                    <!-- Dynamic rows rendering -->
+                                    <tr>
+                                        <td colspan="6" class="empty-state">Nenhum lançamento de receita encontrado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-show-more-container">
+                            <button type="button" class="btn-show-more" id="btn-show-more-incomes">
+                                <span>Mostrar mais receitas</span>
+                                <i data-lucide="chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMPRESTIMOS TAB -->
+                <div id="emprestimos-tab" class="tab-pane hidden fade-in">
+                    <!-- Section Title & Actions -->
+                    <div class="filters-card glass-panel">
+                        <div class="filters-card-header">
+                            <div>
+                                <h4>Controle de Empréstimos e Dívidas</h4>
+                                <p>Gerencie quem você deve pagar e acompanhe suas parcelas</p>
+                            </div>
+                            <div class="filters-header-actions">
+                                <button type="button" class="btn-warning-action" id="btn-open-add-loan">
+                                    <i data-lucide="plus-circle"></i>
+                                    <span>Cadastrar Dívida / Empréstimo</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loans Table Card -->
+                    <div class="table-card glass-panel">
+                        <div class="table-card-header">
+                            <h4 class="table-title color-warning"><i data-lucide="hand-coins"></i> Seus Empréstimos e Dívidas</h4>
+                        </div>
+                        <div class="table-container">
+                            <table id="loans-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pagar a (Credor)</th>
+                                        <th>Data de Vencimento</th>
+                                        <th>Parcelas (Pagas / Total)</th>
+                                        <th>Valor Total</th>
+                                        <th>Status</th>
+                                        <th class="text-right">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loans-table-body">
+                                    <tr>
+                                        <td colspan="6" class="empty-state">Nenhum empréstimo ou dívida cadastrada.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- MOBILE BOTTOM NAVIGATION BAR (Fixed at bottom on mobile) -->
+        <nav class="mobile-bottom-nav glass-panel">
+            <button class="mobile-nav-item active" data-tab="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="mobile-nav-item" data-tab="lancamentos">
+                <i data-lucide="list-collapse"></i>
+                <span>Lançamentos</span>
+            </button>
+            <button class="mobile-nav-fab" id="mobile-quick-action-btn" title="Adicionar Novo Registro">
+                <div class="mobile-fab-circle">
+                    <i data-lucide="plus"></i>
+                </div>
+            </button>
+            <button class="mobile-nav-item" data-tab="emprestimos">
+                <i data-lucide="hand-coins"></i>
+                <span>Dívidas</span>
+            </button>
+        </nav>
+    </div>
+
+
+    <!-- MODALS OVERLAYS -->
+    
+    <!-- 1. ADD EXPENSE MODAL -->
+    <div class="modal-overlay hidden" id="modal-add-expense">
+        <div class="modal-content glass-panel border-top-expense fade-in">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <div class="modal-icon expense-bg">
+                        <i data-lucide="minus"></i>
+                    </div>
+                    <div>
+                        <h3>Cadastrar Nova Despesa</h3>
+                        <p>Adicione uma despesa ao seu fluxo de caixa</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn btn-close-expense"><i data-lucide="x"></i></button>
+            </div>
+            
+            <form id="add-expense-form">
+                <div class="input-group">
+                    <label for="add-expense-desc">Nome da Despesa (Descrição)</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="tag" class="input-icon"></i>
+                        <input type="text" id="add-expense-desc" placeholder="Ex: Conta de Luz, Uber, Pizzaria">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="add-expense-amount">Valor (R$)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-prefix">R$</span>
+                            <input type="number" id="add-expense-amount" step="0.01" min="0.01" placeholder="0,00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="add-expense-date">Data da Despesa</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="calendar" class="input-icon"></i>
+                            <input type="date" id="add-expense-date">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="add-expense-category">Tipo (Categoria)</label>
+                        <div class="select-wrapper">
+                            <i data-lucide="shapes" class="select-icon"></i>
+                            <select id="add-expense-category">
+                                <option value="" disabled selected>Selecione...</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Fatura">Fatura</option>
+                                <option value="Roupa">Roupa</option>
+                                <option value="Conta">Contas Fixas</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Educação">Educação</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="add-expense-payment">Método de Pagamento</label>
+                        <div class="select-wrapper">
+                            <i data-lucide="credit-card" class="select-icon"></i>
+                            <select id="add-expense-payment">
+                                <option value="Pix" selected>Pix</option>
+                                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                <option value="Cartão de Débito">Cartão de Débito</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recurrence-box">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="add-expense-recurring">
+                        <span class="checkmark"></span>
+                        <span class="checkbox-label font-medium">Esta despesa é recorrente ou parcelada?</span>
+                    </label>
+
+                    <div id="add-recurrence-options" class="recurrence-options hidden">
+                        <div class="radio-group">
+                            <label class="radio-container">
+                                <input type="radio" name="add-recurrence-type" value="continuous" checked>
+                                <span class="radio-checkmark"></span>
+                                <span class="radio-label">Despesa Mensal Contínua (Sem limite de meses)</span>
+                            </label>
+                            <label class="radio-container">
+                                <input type="radio" name="add-recurrence-type" value="installments">
+                                <span class="radio-checkmark"></span>
+                                <span class="radio-label">Parcelado (Número fixo de parcelas)</span>
+                            </label>
+                        </div>
+
+                        <div id="add-installments-container" class="input-group hidden margin-top-sm">
+                            <label for="add-expense-installments">Quantidade de Parcelas</label>
+                            <div class="input-wrapper width-sm">
+                                <i data-lucide="hash" class="input-icon"></i>
+                                <input type="number" id="add-expense-installments" min="2" max="120" value="2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn-cancel btn-close-expense">Cancelar</button>
+                    <button type="submit" class="btn-submit btn-expense-submit">Cadastrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. ADD INCOME MODAL -->
+    <div class="modal-overlay hidden" id="modal-add-income">
+        <div class="modal-content glass-panel border-top-income fade-in">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <div class="modal-icon income-bg">
+                        <i data-lucide="plus"></i>
+                    </div>
+                    <div>
+                        <h3>Lançar Receita / Saldo</h3>
+                        <p>Adicione entradas ao seu saldo disponível</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn btn-close-income"><i data-lucide="x"></i></button>
+            </div>
+            
+            <form id="add-income-form">
+                <div class="input-group">
+                    <label for="add-income-desc">Descrição da Entrada</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="tag" class="input-icon"></i>
+                        <input type="text" id="add-income-desc" placeholder="Ex: Salário, Recebimento, Rendimento">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="add-income-amount">Valor (R$)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-prefix">R$</span>
+                            <input type="number" id="add-income-amount" step="0.01" min="0.01" placeholder="0,00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="add-income-date">Data do Lançamento</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="calendar" class="input-icon"></i>
+                            <input type="date" id="add-income-date">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn-cancel btn-close-income">Cancelar</button>
+                    <button type="submit" class="btn-submit btn-income-submit">Cadastrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. VIEW DETAILS CARD MODAL -->
+    <div class="modal-overlay hidden" id="modal-view-details">
+        <div class="modal-content glass-panel fade-in">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <div class="modal-icon" id="detail-header-icon">
+                        <i data-lucide="info"></i>
+                    </div>
+                    <div>
+                        <h3 id="detail-title">Detalhes do Lançamento</h3>
+                        <p>Ficha com todos os metadados cadastrados</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" id="btn-close-details"><i data-lucide="x"></i></button>
+            </div>
+            
+            <div class="modal-body-details">
+                <div class="detail-row">
+                    <span class="detail-label">Nome / Descrição:</span>
+                    <span class="detail-value font-medium" id="detail-desc">-</span>
+                </div>
+                
+                <div class="detail-row-grid">
+                    <div class="detail-row">
+                        <span class="detail-label">Tipo:</span>
+                        <span class="detail-value" id="detail-type">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Categoria:</span>
+                        <span class="detail-value" id="detail-category">-</span>
+                    </div>
+                </div>
+
+                <div class="detail-row-grid">
+                    <div class="detail-row">
+                        <span class="detail-label">Valor do Lançamento:</span>
+                        <span class="detail-value font-medium" id="detail-amount">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Forma de Pagamento:</span>
+                        <span class="detail-value" id="detail-payment">-</span>
+                    </div>
+                </div>
+
+                <div class="detail-row-grid">
+                    <div class="detail-row">
+                        <span class="detail-label">Data da Transação:</span>
+                        <span class="detail-value" id="detail-date">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Recorrência:</span>
+                        <span class="detail-value" id="detail-recurrence">-</span>
+                    </div>
+                </div>
+
+                <div class="detail-row-full border-top">
+                    <span class="detail-label">Data de Criação no Banco:</span>
+                    <span class="detail-value" id="detail-created-at">-</span>
+                </div>
+            </div>
+
+            <div class="modal-footer-actions justify-center">
+                <button type="button" class="btn-primary" id="btn-confirm-close-details" style="max-width: 150px;">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. EDIT TRANSACTION MODAL -->
+    <div class="modal-overlay hidden" id="modal-edit-transaction">
+        <div class="modal-content glass-panel fade-in">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <div class="modal-icon" id="edit-header-icon">
+                        <i data-lucide="edit-3"></i>
+                    </div>
+                    <div>
+                        <h3 id="edit-modal-title">Editar Lançamento</h3>
+                        <p>Altere os dados da transação (todos os campos são obrigatórios)</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" id="btn-close-edit"><i data-lucide="x"></i></button>
+            </div>
+            
+            <form id="edit-transaction-form">
+                <input type="hidden" id="edit-trans-id">
+                <input type="hidden" id="edit-trans-type">
+
+                <div class="input-group">
+                    <label for="edit-trans-desc">Nome / Descrição</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="tag" class="input-icon"></i>
+                        <input type="text" id="edit-trans-desc" placeholder="Nome do lançamento">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="edit-trans-amount">Valor (R$)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-prefix">R$</span>
+                            <input type="number" id="edit-trans-amount" step="0.01" min="0.01" placeholder="0,00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="edit-trans-date">Data do Lançamento</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="calendar" class="input-icon"></i>
+                            <input type="date" id="edit-trans-date">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="edit-trans-category">Tipo (Categoria)</label>
+                        <div class="select-wrapper">
+                            <i data-lucide="shapes" class="select-icon"></i>
+                            <select id="edit-trans-category">
+                                <option value="" disabled>Selecione...</option>
+                                <option value="Saldo">Saldo / Entrada</option>
+                                <option value="Salário">Salário</option>
+                                <option value="Rendimento">Rendimento</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Fatura">Fatura</option>
+                                <option value="Roupa">Roupa</option>
+                                <option value="Conta">Contas Fixas</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Educação">Educação</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="edit-trans-payment">Método de Pagamento</label>
+                        <div class="select-wrapper">
+                            <i data-lucide="credit-card" class="select-icon"></i>
+                            <select id="edit-trans-payment">
+                                <option value="Pix">Pix</option>
+                                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                <option value="Cartão de Débito">Cartão de Débito</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recurrence-box">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="edit-trans-recurring">
+                        <span class="checkmark"></span>
+                        <span class="checkbox-label font-medium">Esta transação é recorrente ou parcelada?</span>
+                    </label>
+
+                    <div id="edit-recurrence-options" class="recurrence-options hidden">
+                        <div class="radio-group">
+                            <label class="radio-container">
+                                <input type="radio" name="edit-recurrence-type" value="continuous" checked>
+                                <span class="radio-checkmark"></span>
+                                <span class="radio-label">Mensal Contínua (Sem limite)</span>
+                            </label>
+                            <label class="radio-container">
+                                <input type="radio" name="edit-recurrence-type" value="installments">
+                                <span class="radio-checkmark"></span>
+                                <span class="radio-label">Parcelado (Número fixo de parcelas)</span>
+                            </label>
+                        </div>
+
+                        <div id="edit-installments-container" class="input-group hidden margin-top-sm">
+                            <label for="edit-trans-installments">Quantidade de Parcelas</label>
+                            <div class="input-wrapper width-sm">
+                                <i data-lucide="hash" class="input-icon"></i>
+                                <input type="number" id="edit-trans-installments" min="2" max="120" value="2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel-edit">Cancelar</button>
+                    <button type="submit" class="btn-primary" style="max-width: 200px;">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. ADD LOAN MODAL -->
+    <div class="modal-overlay hidden" id="modal-add-loan">
+        <div class="modal-content glass-panel border-top-warning fade-in">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <div class="modal-icon warning-bg">
+                        <i data-lucide="hand-coins"></i>
+                    </div>
+                    <div>
+                        <h3>Cadastrar Nova Dívida / Empréstimo</h3>
+                        <p>Adicione um empréstimo ou dívida recorrente</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" id="btn-close-add-loan"><i data-lucide="x"></i></button>
+            </div>
+            
+            <form id="add-loan-form">
+                <div class="input-group">
+                    <label for="add-loan-desc">Pagar a (Credor)</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user" class="input-icon"></i>
+                        <input type="text" id="add-loan-desc" placeholder="Ex: Banco do Brasil, João, Fatura do Cartão" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="add-loan-amount">Valor Total (R$)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-prefix">R$</span>
+                            <input type="number" id="add-loan-amount" step="0.01" min="0.01" placeholder="0,00" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="add-loan-date">Data de Vencimento</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="calendar" class="input-icon"></i>
+                            <input type="date" id="add-loan-date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="add-loan-installments">Quantidade de Parcelas</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="hash" class="input-icon"></i>
+                            <input type="number" id="add-loan-installments" min="1" max="360" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="add-loan-paid">Parcelas Pagas</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="check" class="input-icon"></i>
+                            <input type="number" id="add-loan-paid" min="0" max="360" value="0" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel-add-loan">Cancelar</button>
+                    <button type="submit" class="btn-submit btn-warning-submit">Cadastrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. EDIT LOAN MODAL -->
+    <div class="modal-overlay hidden" id="modal-edit-loan">
+        <div class="modal-content glass-panel border-top-warning fade-in">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <div class="modal-icon warning-bg">
+                        <i data-lucide="edit-3"></i>
+                    </div>
+                    <div>
+                        <h3>Editar Dívida / Empréstimo</h3>
+                        <p>Altere os dados de controle da sua dívida</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" id="btn-close-edit-loan"><i data-lucide="x"></i></button>
+            </div>
+            
+            <form id="edit-loan-form">
+                <input type="hidden" id="edit-loan-id">
+
+                <div class="input-group">
+                    <label for="edit-loan-desc">Pagar a (Credor)</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user" class="input-icon"></i>
+                        <input type="text" id="edit-loan-desc" placeholder="Ex: Banco do Brasil" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="edit-loan-amount">Valor Total (R$)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-prefix">R$</span>
+                            <input type="number" id="edit-loan-amount" step="0.01" min="0.01" placeholder="0,00" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="edit-loan-date">Data de Vencimento</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="calendar" class="input-icon"></i>
+                            <input type="date" id="edit-loan-date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label for="edit-loan-installments">Quantidade de Parcelas</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="hash" class="input-icon"></i>
+                            <input type="number" id="edit-loan-installments" min="1" max="360" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="edit-loan-paid">Parcelas Pagas</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="check" class="input-icon"></i>
+                            <input type="number" id="edit-loan-paid" min="0" max="360" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="edit-loan-status">Status</label>
+                    <div class="select-wrapper">
+                        <i data-lucide="info" class="select-icon"></i>
+                        <select id="edit-loan-status" required>
+                            <option value="active">Ativa</option>
+                            <option value="paid">Quitada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel-edit-loan">Cancelar</button>
+                    <button type="submit" class="btn-primary" style="max-width: 200px;">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. MOBILE QUICK ACTIONS BOTTOM SHEET MODAL -->
+    <div class="modal-overlay hidden" id="modal-quick-actions">
+        <div class="quick-actions-sheet glass-panel fade-in">
+            <div class="quick-actions-handle"></div>
+            <div class="quick-actions-header">
+                <div class="quick-actions-title-group">
+                    <div class="modal-icon quick-header-icon">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <div>
+                        <h3>Ações Rápidas</h3>
+                        <p>Escolha o que deseja registrar agora</p>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" id="btn-close-quick-actions"><i data-lucide="x"></i></button>
+            </div>
+            <div class="quick-actions-list">
+                <button type="button" class="quick-action-item expense-item" id="quick-btn-add-expense">
+                    <div class="quick-action-icon expense-icon-bg">
+                        <i data-lucide="minus"></i>
+                    </div>
+                    <div class="quick-action-info">
+                        <strong>Cadastrar Despesa</strong>
+                        <span>Registrar saída de dinheiro ou conta</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="quick-action-arrow"></i>
+                </button>
+                
+                <button type="button" class="quick-action-item income-item" id="quick-btn-add-income">
+                    <div class="quick-action-icon income-icon-bg">
+                        <i data-lucide="plus"></i>
+                    </div>
+                    <div class="quick-action-info">
+                        <strong>Lançar Receita</strong>
+                        <span>Adicionar salário, saldo ou rendimento</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="quick-action-arrow"></i>
+                </button>
+                
+                <button type="button" class="quick-action-item loan-item" id="quick-btn-add-loan">
+                    <div class="quick-action-icon loan-icon-bg">
+                        <i data-lucide="hand-coins"></i>
+                    </div>
+                    <div class="quick-action-info">
+                        <strong>Cadastrar Dívida / Empréstimo</strong>
+                        <span>Controle de credor e parcelas</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="quick-action-arrow"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JS Application script -->
+    <script src="/js/app.js?v=4"></script>
+</body>
+</html>
