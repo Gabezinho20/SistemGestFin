@@ -4,7 +4,7 @@ import hashlib
 from datetime import datetime, date, timedelta
 import calendar
 import sqlite3
-from database import get_db_connection, init_db
+from database import get_db_connection, init_db, DB_INTEGRITY_ERRORS
 
 app = Flask(__name__, static_folder='static', static_url_path='')
 app.secret_key = 'super_secret_session_key_for_personal_finance_app'
@@ -61,7 +61,7 @@ def register():
         session['user_id'] = user['id']
         session['username'] = user['username']
         return jsonify({'success': 'Usuário cadastrado com sucesso!', 'username': username}), 201
-    except sqlite3.IntegrityError:
+    except DB_INTEGRITY_ERRORS:
         return jsonify({'error': 'Este nome de usuário já está em uso.'}), 400
     finally:
         conn.close()
@@ -150,7 +150,7 @@ def get_projected_transactions_range(user_id, start_date, end_date):
     for row in rows:
         t_id = row['id']
         t_type = row['type']
-        t_amount = row['amount']
+        t_amount = float(row['amount'])
         t_category = row['category']
         t_date_str = row['date']
         t_desc = row['description']
@@ -290,7 +290,7 @@ def manage_transactions():
             'transaction': {
                 'id': t_row['id'],
                 'type': t_row['type'],
-                'amount': t_row['amount'],
+                'amount': float(t_row['amount']),
                 'category': t_row['category'],
                 'date': t_row['date'],
                 'description': t_row['description'],
@@ -502,9 +502,11 @@ def manage_loans():
         loan_row = cursor.fetchone()
         conn.close()
         
+        loan_dict = dict(loan_row)
+        loan_dict['total_amount'] = float(loan_dict['total_amount'])
         return jsonify({
             'success': 'Empréstimo cadastrado com sucesso!',
-            'loan': dict(loan_row)
+            'loan': loan_dict
         }), 201
         
     # GET method
@@ -514,7 +516,11 @@ def manage_loans():
     rows = cursor.fetchall()
     conn.close()
     
-    loans = [dict(row) for row in rows]
+    loans = []
+    for row in rows:
+        d = dict(row)
+        d['total_amount'] = float(d['total_amount'])
+        loans.append(d)
     return jsonify(loans), 200
 
 @app.route('/api/loans/<int:loan_id>', methods=['PUT', 'DELETE'])
@@ -751,8 +757,8 @@ def dashboard_summary():
     loan_row = cursor.fetchone()
     conn.close()
     
-    active_loans_count = loan_row['active_count'] if loan_row and loan_row['active_count'] else 0
-    active_loans_total = loan_row['active_total'] if loan_row and loan_row['active_total'] else 0.0
+    active_loans_count = int(loan_row['active_count']) if loan_row and loan_row['active_count'] else 0
+    active_loans_total = float(loan_row['active_total']) if loan_row and loan_row['active_total'] else 0.0
         
     return jsonify({
         'available_balance': available_balance,
